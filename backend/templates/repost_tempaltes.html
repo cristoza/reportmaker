@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        @page { size: A4; margin: 2cm; }
+        body { font-family: 'Helvetica', sans-serif; color: #333; line-height: 1.5; }
+        .header { border-bottom: 2px solid #004a99; padding-bottom: 10px; margin-bottom: 20px; }
+        .logo { float: right; height: 50px; }
+        h1 { color: #004a99; font-size: 24px; margin: 0; }
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px; }
+        .stat-card { background: #f4f7f9; padding: 15px; border-radius: 8px; text-align: center; }
+        .stat-value { font-size: 20px; font-weight: bold; color: #004a99; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th { background: #004a99; color: white; padding: 10px; text-align: left; font-size: 12px; }
+        td { border-bottom: 1px solid #eee; padding: 10px; font-size: 11px; }
+        .chart { width: 100%; margin-top: 30px; border: 1px solid #ddd; border-radius: 5px; }
+        .footer { position: fixed; bottom: 0; width: 100%; text-align: center; font-size: 10px; color: #999; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Reporte de Análisis Dinámico</h1>
+        <p>Generado el: {{ fecha }}</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-label">Total Registros</div>
+            <div class="stat-value">{{ total_filas }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Filtros Activos</div>
+            <div class="stat-value">{{ total_filtros }}</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Promedio Valor</div>
+            <div class="stat-value">${{ promedio }}</div>
+        </div>
+    </div>
+
+    <h3>Vista Previa de Datos Limpios</h3>
+    <table>
+        <thead>
+            <tr>
+                {% for col in columnas %}
+                <th>{{ col }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in data %}
+            <tr>
+                {% for col in columnas %}
+                <td>{{ row[col] }}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% if chart_path %}
+    <h3>Visualización de Distribución</h3>
+    <img src="file://{{ chart_path }}" class="chart">
+    {% endif %}
+
+    <div class="footer">
+        Generado por Sistema de Reportes Robusto - Cristopher Zambrano 2026
+    </div>
+</body>
+</html>
